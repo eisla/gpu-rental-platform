@@ -1,0 +1,25 @@
+# dbt on Redshift Serverless for the warehouse prototype. Run through scripts/dbt.sh,
+# which opens nothing itself: start the Redshift tunnel first (scripts/start_ssm.sh redshift).
+name: warehouse
+version: "0.1.0"
+profile: warehouse
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  warehouse:
+    staging:
+      +schema: staging
+      +materialized: view
+      +bind: false   # late-binding: load_raw drops and recreates the raw tables underneath
+    history:
+      +schema: history
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+vars:
+  trace_day0: "2026-01-01"   # usage_hour.day 0 is this UTC date (sql/seed/base.sql)

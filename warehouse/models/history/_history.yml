@@ -1,0 +1,43 @@
+# History: SCD2 versions built from the staging change log. valid_to is null while current.
+# Relationship tests look at current rows only: an old version can point at something since deleted.
+version: 2
+
+models:
+  - name: lease_history
+    data_tests:
+      - scd2: {arguments: {key: lease_id}}
+    columns:
+      - name: server_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_server'), field: server_id}, config: {where: is_current}}
+      - name: lessee_id
+        data_tests:
+          - relationships: {arguments: {to: ref('party_history'), field: party_id}, config: {where: is_current}}
+
+  - name: listing_history
+    data_tests:
+      - scd2: {arguments: {key: listing_id}}
+    columns:
+      - name: server_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_server'), field: server_id}, config: {where: is_current}}
+
+  - name: access_grant_history
+    data_tests:
+      - scd2: {arguments: {key: grant_id}}
+    columns:
+      - name: lease_id
+        data_tests:
+          - relationships: {arguments: {to: ref('lease_history'), field: lease_id}, config: {where: is_current}}
+
+  - name: party_history
+    data_tests:
+      - scd2: {arguments: {key: party_id}}
+
+  - name: invoice_history
+    data_tests:
+      - scd2: {arguments: {key: invoice_id}}
+    columns:
+      - name: party_id
+        data_tests:
+          - relationships: {arguments: {to: ref('party_history'), field: party_id}, config: {where: is_current}}

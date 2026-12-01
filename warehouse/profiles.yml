@@ -1,0 +1,16 @@
+# No secrets here: scripts/dbt.sh sets REDSHIFT_PASSWORD from Secrets Manager for each run.
+# Connects through the SSM tunnel on localhost:15439, so the workgroup's hostname (which contains
+# the AWS account ID) never appears in the repo.
+warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: localhost
+      port: 15439
+      user: admin
+      password: "{{ env_var('REDSHIFT_PASSWORD') }}"
+      dbname: warehouse
+      schema: analytics
+      sslmode: require    # encrypted; not verify-full, because the certificate names the real host, not localhost
+      threads: 4

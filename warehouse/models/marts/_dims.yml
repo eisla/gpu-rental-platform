@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_party
+    columns:
+      - name: party_id
+        data_tests: [unique, not_null]
+      - name: party_type
+        data_tests:
+          - accepted_values: {arguments: {values: [platform, customer, supplier]}}
+
+  - name: dim_server
+    columns:
+      - name: server_id
+        data_tests: [unique, not_null]
+      - name: contract_id
+        data_tests: [not_null]
+      - name: supplier_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_party'), field: party_id}}
+
+  - name: dim_lease
+    data_tests:
+      - scd2: {arguments: {key: lease_id}}
+    columns:
+      - name: server_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_server'), field: server_id}, config: {where: is_current}}
+      - name: lessee_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_party'), field: party_id}, config: {where: is_current}}
+      - name: lessor_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_party'), field: party_id}, config: {where: is_current}}
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: dim_hour
+    columns:
+      - name: hour_start
+        data_tests: [unique, not_null]

@@ -1,0 +1,25 @@
+# Data files
+cluster-trace-gpu-v2026/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate*
+infra/*.tfvars
+infra/*.tfplan
+infra/crash.log
+
+
+# dbt
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+warehouse/.user.yml

@@ -1,0 +1,248 @@
+# Staging: one model per raw table, one row per change (op, commit_ts), so the table key alone
+# is not unique; the key plus commit_ts is. Expressions in unique are parenthesized because dbt
+# appends "is not null" and || binds looser than IS.
+
+version: 2
+
+models:
+  - name: stg_party
+    data_tests:
+      - unique: {column_name: "(party_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'party')"}}
+    columns:
+      - name: party_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: party_type
+        data_tests:
+          - accepted_values: {arguments: {values: [platform, customer, supplier]}}
+
+  - name: stg_payment_instrument
+    data_tests:
+      - unique: {column_name: "(instrument_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'payment_instrument')"}}
+    columns:
+      - name: instrument_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+
+  - name: stg_supply_contract
+    data_tests:
+      - unique: {column_name: "(contract_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'supply_contract')"}}
+    columns:
+      - name: contract_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: term_start
+        data_tests: [not_null]
+      - name: term_end
+        data_tests: [not_null]
+
+  - name: stg_allowed_transition
+    data_tests:
+      - unique: {column_name: "(from_state || '>' || to_state || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'allowed_transition')"}}
+    columns:
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+
+  - name: stg_server
+    data_tests:
+      - unique: {column_name: "(server_id || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'server')"}}
+    columns:
+      - name: server_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+
+  - name: stg_hardware_event
+    data_tests:
+      - unique: {column_name: "(event_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'hardware_event')"}}
+    columns:
+      - name: event_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: to_state
+        data_tests:
+          - accepted_values: {arguments: {values: [initializing, in_service, scrubbing, maintenance, decommissioned]}}
+
+  - name: stg_usage_hour
+    data_tests:
+      - unique: {column_name: "(server_id || '|' || day_hr::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'usage_hour')"}}
+    columns:
+      - name: server_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: label
+        data_tests:
+          - accepted_values: {arguments: {values: [idle, mid, busy]}}
+      - name: over_cap
+        data_tests: [not_null]
+
+  - name: stg_listing
+    data_tests:
+      - unique: {column_name: "(listing_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'listing')"}}
+    columns:
+      - name: listing_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [open, taken, withdrawn, expired]}}
+      - name: all_or_nothing
+        data_tests: [not_null]
+      - name: offer_start
+        data_tests: [not_null]
+
+  - name: stg_lease
+    data_tests:
+      - unique: {column_name: "(lease_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'lease')"}}
+    columns:
+      - name: lease_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [pending_handover, active, ended, cancelled]}}
+      - name: level
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2], quote: false}}
+      - name: period_start
+        data_tests: [not_null]
+
+  - name: stg_access_grant
+    data_tests:
+      - unique: {column_name: "(grant_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'access_grant')"}}
+    columns:
+      - name: grant_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+
+  - name: stg_settlement
+    data_tests:
+      - unique: {column_name: "(settlement_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'settlement')"}}
+    columns:
+      - name: settlement_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I]}}   # append-only
+      - name: settlement_type
+        data_tests:
+          - accepted_values: {arguments: {values: [lease, inference, supply]}}
+      - name: kind
+        data_tests:
+          - accepted_values: {arguments: {values: [charge, refund]}}
+      - name: settled_start
+        data_tests: [not_null]
+
+  - name: stg_ledger_entry
+    data_tests:
+      - unique: {column_name: "(entry_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'ledger_entry')"}}
+    columns:
+      - name: entry_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I]}}   # append-only (I9)
+      - name: entry_type
+        data_tests:
+          - accepted_values: {arguments: {values: [charge, lessor_credit, take, supply_payment]}}
+
+  - name: stg_invoice
+    data_tests:
+      - unique: {column_name: "(invoice_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'invoice')"}}
+    columns:
+      - name: invoice_id
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+      - name: billing_month
+        data_tests: [not_null]
+
+  - name: stg_invoice_line
+    data_tests:
+      - unique: {column_name: "(invoice_id::varchar || '|' || entry_id::varchar || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'invoice_line')"}}
+    columns:
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+
+  - name: stg_inference_price
+    data_tests:
+      - unique: {column_name: "(model || '|' || commit_ts::varchar)"}
+      - row_count_matches_source: {arguments: {source_relation: "source('raw', 'inference_price')"}}
+    columns:
+      - name: model
+        data_tests: [not_null]
+      - name: commit_ts
+        data_tests: [not_null]
+      - name: op
+        data_tests:
+          - accepted_values: {arguments: {values: [I, U, D]}}
+
+  - name: stg_inference_event   # not a change log, so no R2 by commit day; R3 checks rows per day against the archive
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_ts
+        data_tests: [not_null]
+

@@ -1,0 +1,61 @@
+# Unit tests on fixed rows for the paths the seed scenario never takes (it never deletes).
+version: 2
+
+unit_tests:
+  - name: scd2_history_delete_closes_last_version
+    description: A delete closes the version before it and adds none, so the key has no current row.
+    model: party_history
+    given:
+      - input: ref('stg_party')
+        rows:
+          - {op: I, commit_ts: "2026-01-01 00:00:00", party_id: 1, party_type: customer, name: first}
+          - {op: U, commit_ts: "2026-01-02 00:00:00", party_id: 1, party_type: customer, name: renamed}
+          - {op: D, commit_ts: "2026-01-03 00:00:00", party_id: 1, party_type: customer, name: renamed}
+          - {op: I, commit_ts: "2026-01-01 00:00:00", party_id: 2, party_type: customer, name: kept}
+    expect:
+      rows:
+        - {party_id: 1, name: first,   valid_from: "2026-01-01 00:00:00", valid_to: "2026-01-02 00:00:00", is_current: false}
+        - {party_id: 1, name: renamed, valid_from: "2026-01-02 00:00:00", valid_to: "2026-01-03 00:00:00", is_current: false}
+        - {party_id: 2, name: kept,    valid_from: "2026-01-01 00:00:00", valid_to: null,                  is_current: true}
+
+  - name: latest_version_drops_deleted_keys
+    description: A server whose last change is a delete is gone, not back as its last surviving version.
+    model: dim_server
+    given:
+      - input: ref('stg_server')
+        rows:
+          - {op: I, commit_ts: "2026-01-01 00:00:00", server_id: kept,    contract_id: 1, gpu_count: 8}
+          - {op: U, commit_ts: "2026-01-02 00:00:00", server_id: kept,    contract_id: 1, gpu_count: 4}
+          - {op: I, commit_ts: "2026-01-01 00:00:00", server_id: deleted, contract_id: 1, gpu_count: 8}
+          - {op: D, commit_ts: "2026-01-02 00:00:00", server_id: deleted, contract_id: 1, gpu_count: 8}
+      - input: ref('stg_supply_contract')
+        rows:
+          - {op: I, commit_ts: "2026-01-01 00:00:00", contract_id: 1, supplier_id: 2, upfront_amount: 100}
+    expect:
+      rows:
+        - {server_id: kept, gpu_count: 4, supplier_id: 2}
+
+  - name: fct_inference_hour_charge
+    description: >
+      The charge is tokens x price / 1M, unrounded, the settle_inference() formula. Rows split by customer,
+      server, model and hour: events 1-2 roll up; 3 is the same everything but the next hour; 4 another
+      server; 5 another customer and a model with different prices. 0.0000026234 needs 10 decimals.
+    model: fct_inference_hour
+    given:
+      - input: ref('stg_inference_event')
+        rows:
+          - {event_id: 1, event_ts: "2026-04-21 10:05:00", server_id: s2, customer_id: 5, model: genai, input_tokens: 1000, output_tokens: 1000}
+          - {event_id: 2, event_ts: "2026-04-21 10:55:00", server_id: s2, customer_id: 5, model: genai, input_tokens: 3000, output_tokens: 500}
+          - {event_id: 3, event_ts: "2026-04-21 11:00:00", server_id: s2, customer_id: 5, model: genai, input_tokens: 7, output_tokens: 9}
+          - {event_id: 4, event_ts: "2026-04-21 10:30:00", server_id: s3, customer_id: 5, model: genai, input_tokens: 2, output_tokens: 0}
+          - {event_id: 5, event_ts: "2026-04-21 10:10:00", server_id: s2, customer_id: 6, model: other, input_tokens: 1, output_tokens: 1}
+      - input: ref('stg_inference_price')
+        rows:
+          - {op: I, commit_ts: "2026-01-01 00:00:00", model: genai, input_per_mtok: 0.50,   output_per_mtok: 1.50}
+          - {op: I, commit_ts: "2026-01-01 00:00:00", model: other, input_per_mtok: 0.1234, output_per_mtok: 2.5000}
+    expect:
+      rows:
+        - {customer_id: 5, server_id: s2, model: genai, hour_start: "2026-04-21 10:00:00", events: 2, input_tokens: 4000, output_tokens: 1500, charge: 0.00425}
+        - {customer_id: 5, server_id: s2, model: genai, hour_start: "2026-04-21 11:00:00", events: 1, input_tokens: 7,    output_tokens: 9,    charge: 0.000017}
+        - {customer_id: 5, server_id: s3, model: genai, hour_start: "2026-04-21 10:00:00", events: 1, input_tokens: 2,    output_tokens: 0,    charge: 0.000001}
+        - {customer_id: 6, server_id: s2, model: other, hour_start: "2026-04-21 10:00:00", events: 1, input_tokens: 1,    output_tokens: 1,    charge: 0.0000026234}

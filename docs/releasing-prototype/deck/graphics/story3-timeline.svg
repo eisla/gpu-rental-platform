@@ -1,0 +1,105 @@
+<svg id="story3-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Story 3: inference fills the gaps">
+<title>Story 3: inference fills the gaps</title>
+<defs>
+  <pattern id="story3-timeline-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" fill="#1a1a1a"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a90" stroke-width="3"/>
+  </pattern>
+</defs>
+<style>
+
+  #story3-timeline { background: #1a1a1a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #story3-timeline .gridline { stroke: #2a2a2e; stroke-width: 1; }
+  #story3-timeline .baseline { stroke: #8a8a90; stroke-width: 1; }
+  #story3-timeline .axis { fill: #b4b4ba; font-size: 16px; }
+  #story3-timeline .lane { fill: #f3f3f3; font-size: 17px; font-weight: 600; }
+  #story3-timeline .legend { fill: #f3f3f3; font-size: 16px; }
+  #story3-timeline .note { fill: #b4b4ba; font-size: 15px; }
+  #story3-timeline .value { fill: #f3f3f3; font-size: 15px; font-weight: 600; }
+  #story3-timeline .on-bar { fill: #ffffff; font-size: 15px; font-weight: 600; }
+  #story3-timeline .takeaway { fill: #f3f3f3; font-size: 17px; font-weight: 600; }
+  #story3-timeline .own { fill: #756ef7; } #story3-timeline .rent { fill: #c4861c; } #story3-timeline .plat { fill: #1fae7a; }
+  #story3-timeline .dot { stroke: #1a1a1a; stroke-width: 2; }
+  #story3-timeline .listing { fill: none; stroke-width: 2; stroke-dasharray: 6 4; }
+  #story3-timeline .own-line { stroke: #756ef7; } #story3-timeline .plat-line { stroke: #1fae7a; }
+  #story3-timeline .area { fill-opacity: .3; stroke-width: 1.5; }
+  #story3-timeline .own-area { fill: #756ef7; stroke: #756ef7; } #story3-timeline .plat-area { fill: #1fae7a; stroke: #1fae7a; }
+  #story3-timeline .in-service { stroke: #8a8a90; stroke-width: 2; }
+  #story3-timeline .scrub { fill: #8a8a90; stroke: #1a1a1a; stroke-width: 1; }
+  #story3-timeline .maint { fill: url(#story3-timeline-hatch); stroke: #b4b4ba; stroke-width: 1; }
+  #story3-timeline .refund { opacity: .7; }
+  #story3-timeline .sub { font-weight: 400; }
+  #story3-timeline .handover { stroke: #b4b4ba; stroke-width: 1; stroke-dasharray: 2 3; }
+  #story3-timeline .cell, #story3-timeline .cell-key { fill: #756ef7; shape-rendering: crispEdges; }
+  #story3-timeline .segment { fill: #3a3a42; } #story3-timeline .segment.headline { fill: #1fae7a; fill-opacity: .55; }
+
+</style>
+<line class="gridline" x1="200.0" x2="200.0" y1="80" y2="526"/>
+<text class="axis" x="269.3" y="72.0" text-anchor="middle">Mon 20 Apr</text>
+<line class="gridline" x1="338.6" x2="338.6" y1="80" y2="526"/>
+<text class="axis" x="407.9" y="72.0" text-anchor="middle">Tue 21 Apr</text>
+<line class="gridline" x1="477.1" x2="477.1" y1="80" y2="526"/>
+<text class="axis" x="546.4" y="72.0" text-anchor="middle">Wed 22 Apr</text>
+<line class="gridline" x1="615.7" x2="615.7" y1="80" y2="526"/>
+<text class="axis" x="685.0" y="72.0" text-anchor="middle">Thu 23 Apr</text>
+<line class="gridline" x1="754.3" x2="754.3" y1="80" y2="526"/>
+<text class="axis" x="823.6" y="72.0" text-anchor="middle">Fri 24 Apr</text>
+<line class="gridline" x1="892.9" x2="892.9" y1="80" y2="526"/>
+<text class="axis" x="962.1" y="72.0" text-anchor="middle">Sat 25 Apr</text>
+<line class="gridline" x1="1031.4" x2="1031.4" y1="80" y2="526"/>
+<text class="axis" x="1100.7" y="72.0" text-anchor="middle">Sun 26 Apr</text>
+<line class="gridline" x1="1170.0" x2="1170.0" y1="80" y2="526"/>
+<text class="lane" x="186.0" y="109.0" text-anchor="end">Inference on S<tspan class="sub" baseline-shift="sub" font-size="62%">5</tspan></text>
+<path class="area plat-area" d="M200.0,120 L200.0,97.1 L205.8,97.1 L205.8,95.2 L211.5,95.2 L211.5,94.1 L217.3,94.1 L217.3,94.6 L223.1,94.6 L223.1,96.6 L228.9,96.6 L228.9,95.3 L234.6,95.3 L234.6,95.2 L240.4,95.2 L240.4,96.5 L246.2,96.5 L246.2,97.3 L252.0,97.3 L252.0,97.1 L257.7,97.1 L257.7,93.7 L263.5,93.7 L263.5,96.4 L269.3,96.4 L269.3,96.9 L275.1,96.9 L275.1,97.8 L280.8,97.8 L280.8,95.9 L286.6,95.9 L286.6,96.8 L292.4,96.8 L292.4,96.4 L298.2,96.4 L298.2,95.0 L303.9,95.0 L303.9,96.1 L309.7,96.1 L309.7,93.8 L315.5,93.8 L315.5,95.4 L321.2,95.4 L321.2,96.0 L327.0,96.0 L327.0,95.8 L332.8,95.8 L332.8,97.4 L338.6,97.4 L338.6,95.2 L344.3,95.2 L344.3,91.8 L350.1,91.8 L350.1,94.5 L355.9,94.5 L355.9,95.0 L361.7,95.0 L361.7,94.6 L367.4,94.6 L367.4,90.9 L373.2,90.9 L373.2,93.7 L379.0,93.7 L379.0,94.2 L384.8,94.2 L384.8,94.2 L390.5,94.2 L390.5,95.4 L396.3,95.4 L396.3,94.4 L402.1,94.4 L402.1,93.8 L407.9,93.8 L407.9,95.2 L413.6,95.2 L413.6,95.7 L419.4,95.7 L419.4,95.7 L425.2,95.7 L425.2,94.3 L431.0,94.3 L431.0,95.6 L436.7,95.6 L436.7,95.3 L442.5,95.3 L442.5,98.0 L448.3,98.0 L448.3,96.2 L454.0,96.2 L454.0,97.1 L459.8,97.1 L459.8,98.1 L465.6,98.1 L465.6,98.3 L471.4,98.3 L471.4,96.5 L477.1,96.5 L477.1,96.4 L482.9,96.4 L482.9,94.0 L488.7,94.0 L488.7,91.5 L494.5,91.5 L494.5,93.9 L500.2,93.9 L500.2,92.1 L506.0,92.1 L506.0,93.1 L511.8,93.1 L511.8,92.5 L517.6,92.5 L517.6,95.7 L523.3,95.7 L523.3,95.1 L529.1,95.1 L529.1,93.6 L534.9,93.6 L534.9,91.9 L540.7,91.9 L540.7,93.0 L546.4,93.0 L546.4,92.7 L552.2,92.7 L552.2,92.9 L558.0,92.9 L558.0,93.2 L563.8,93.2 L563.8,94.3 L569.5,94.3 L569.5,92.9 L575.3,92.9 L575.3,93.8 L581.1,93.8 L581.1,94.9 L586.8,94.9 L586.8,93.5 L592.6,93.5 L592.6,95.1 L598.4,95.1 L598.4,95.6 L604.2,95.6 L604.2,95.8 L609.9,95.8 L609.9,100.7 L615.7,100.7 L615.7,94.5 L621.5,94.5 L621.5,92.0 L627.3,92.0 L627.3,92.7 L633.0,92.7 L633.0,90.9 L638.8,90.9 L638.8,88.0 L644.6,88.0 L644.6,90.4 L650.4,90.4 L650.4,91.5 L656.1,91.5 L656.1,94.5 L661.9,94.5 L661.9,96.5 L667.7,96.5 L667.7,93.9 L673.5,93.9 L673.5,91.9 L679.2,91.9 L679.2,92.8 L685.0,92.8 L685.0,91.9 L690.8,91.9 L690.8,92.8 L696.5,92.8 L696.5,93.4 L702.3,93.4 L702.3,92.0 L708.1,92.0 L708.1,94.6 L713.9,94.6 L713.9,94.8 L719.6,94.8 L719.6,95.5 L725.4,95.5 L725.4,98.0 L731.2,98.0 L731.2,96.6 L737.0,96.6 L737.0,96.4 L742.7,96.4 L742.7,96.1 L748.5,96.1 L748.5,120 Z"><title>Inference on S5, by hour (trace)</title></path>
+<line class="baseline" x1="200" x2="1170" y1="120" y2="120"/>
+<text class="note" x="759.4" y="108.0" text-anchor="start">recalled Thu 23:30</text>
+<text class="lane" x="186.0" y="155.0" text-anchor="end">Capacity lease</text>
+<rect class="plat" x="200.0" y="142.0" width="551.4" height="16" rx="4.0"><title>Platform · spot · price 0 · no settlement: Mon 20 00:00 to Thu 23 23:30</title></rect>
+<text class="on-bar" x="210.0" y="154.5" text-anchor="start">Platform · spot · price 0 · no settlement</text>
+<text class="lane" x="186.0" y="201.0" text-anchor="end">Listing</text>
+<rect class="listing plat-line" x="754.3" y="188.0" width="415.7" height="16" rx="4.0"><title>Listed window Fri 24 00:00 to Mon 27 00:00</title></rect>
+<circle class="plat dot" cx="748.5" cy="196" r="4.5"><title>Listed Thu 23 23:00</title></circle>
+<text class="note" x="738.5" y="200.5" text-anchor="end">Q takes it; recall notice 30 min</text>
+<text class="lane" x="186.0" y="247.0" text-anchor="end">Owner Q&#x27;s lease</text>
+<rect class="own" x="754.3" y="234.0" width="415.7" height="16" rx="4.0"><title>Owner Q · fixed · $72 a day: Fri 24 00:00 to Mon 27 00:00</title></rect>
+<text class="on-bar" x="764.3" y="246.5" text-anchor="start">Owner Q · fixed · $72 a day</text>
+<text class="lane" x="186.0" y="293.0" text-anchor="end">Who runs on it</text>
+<rect class="plat" x="201.0" y="283.0" width="549.4" height="10" rx="3.0"><title>Mon 20 00:00 to Thu 23 23:30</title></rect>
+<rect class="own" x="755.3" y="283.0" width="413.7" height="10" rx="3.0"><title>Fri 24 00:00 to Mon 27 00:00</title></rect>
+<text class="lane" x="186.0" y="339.0" text-anchor="end">Hardware</text>
+<line class="in-service" x1="200" x2="1170" y1="334" y2="334"/>
+<text class="note" x="206.0" y="324.0" text-anchor="start">in service</text>
+<rect class="scrub" x="751.4" y="324.0" width="7.0" height="20" rx="2.0"><title>scrub outside any lease: the Platform&#x27;s cost: Thu 23 23:30 to Fri 24 00:00</title></rect>
+<line class="handover" x1="751.4" x2="751.4" y1="136" y2="346"/>
+<text class="note" x="745.4" y="362.0" text-anchor="end">scrub outside any lease: the Platform&#x27;s cost</text>
+<text class="lane" x="186.0" y="385.0" text-anchor="end">Platform revenue, S<tspan class="sub" baseline-shift="sub" font-size="62%">4</tspan> and S<tspan class="sub" baseline-shift="sub" font-size="62%">5</tspan></text>
+<rect class="own" x="250.3" y="464.0" width="38" height="0.0"><title>04-20, 0 billable minutes: credit to the Platform from Q $0.00</title></rect>
+<rect class="plat" x="250.3" y="421.0" width="38" height="43.0" rx="3"><title>04-20: Platform take $295.3952</title></rect>
+<text class="value" x="269.3" y="414.0" text-anchor="middle">$295</text>
+<rect class="own" x="388.9" y="464.0" width="38" height="0.0"><title>04-21, 0 billable minutes: credit to the Platform from Q $0.00</title></rect>
+<rect class="plat" x="388.9" y="419.5" width="38" height="44.5" rx="3"><title>04-21: Platform take $305.7936</title></rect>
+<text class="value" x="407.9" y="412.5" text-anchor="middle">$306</text>
+<rect class="own" x="527.4" y="464.0" width="38" height="0.0"><title>04-22, 0 billable minutes: credit to the Platform from Q $0.00</title></rect>
+<rect class="plat" x="527.4" y="417.4" width="38" height="46.6" rx="3"><title>04-22: Platform take $320.6498</title></rect>
+<text class="value" x="546.4" y="410.4" text-anchor="middle">$321</text>
+<rect class="own" x="666.0" y="464.0" width="38" height="0.0"><title>04-23, 0 billable minutes: credit to the Platform from Q $0.00</title></rect>
+<rect class="plat" x="666.0" y="416.5" width="38" height="47.5" rx="3"><title>04-23: Platform take $326.5908</title></rect>
+<text class="value" x="685.0" y="409.5" text-anchor="middle">$327</text>
+<rect class="own" x="804.6" y="453.5" width="38" height="10.5"><title>04-24, 1440 billable minutes: credit to the Platform from Q $72.00</title></rect>
+<rect class="plat" x="804.6" y="406.0" width="38" height="45.5" rx="3"><title>04-24: Platform take $312.9423</title></rect>
+<text class="value" x="823.6" y="399.0" text-anchor="middle">$385</text>
+<rect class="own" x="943.1" y="453.5" width="38" height="10.5"><title>04-25, 1440 billable minutes: credit to the Platform from Q $72.00</title></rect>
+<rect class="plat" x="943.1" y="408.4" width="38" height="43.1" rx="3"><title>04-25: Platform take $296.3706</title></rect>
+<text class="value" x="962.1" y="401.4" text-anchor="middle">$368</text>
+<rect class="own" x="1081.7" y="453.5" width="38" height="10.5"><title>04-26, 1440 billable minutes: credit to the Platform from Q $72.00</title></rect>
+<rect class="plat" x="1081.7" y="407.3" width="38" height="44.3" rx="3"><title>04-26: Platform take $304.2299</title></rect>
+<text class="value" x="1100.7" y="400.3" text-anchor="middle">$376</text>
+<line class="baseline" x1="200" x2="1170" y1="464" y2="464"/>
+<text class="note" x="206.0" y="488.0" text-anchor="start">inference take is both customers on S<tspan class="sub" baseline-shift="sub" font-size="62%">4</tspan> and S<tspan class="sub" baseline-shift="sub" font-size="62%">5</tspan>: it isn&#x27;t attributed to a server yet (R3)</text>
+<rect class="plat" x="200" y="16" width="14" height="14" rx="3"/>
+<text class="legend" x="220.0" y="28.0" text-anchor="start">Platform: capacity lease, inference take</text>
+<rect class="own" x="530.0" y="16" width="14" height="14" rx="3"/>
+<text class="legend" x="550.0" y="28.0" text-anchor="start">Owner Q: lease, charge</text>
+<rect class="scrub" x="726.8" y="16" width="14" height="14" rx="3"/>
+<text class="legend" x="746.8" y="28.0" text-anchor="start">Scrub</text>
+<text class="takeaway" x="1170.0" y="550.0" text-anchor="end">Week: inference take $2,162 · then Q&#x27;s $72 a day from the recall · nobody leased S<tspan class="sub" baseline-shift="sub" font-size="62%">4</tspan> or S<tspan class="sub" baseline-shift="sub" font-size="62%">5</tspan>, so all of it is new revenue</text>
+</svg>

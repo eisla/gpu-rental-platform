@@ -1,0 +1,21 @@
+select
+    op,
+    cast(commit_ts as timestamptz) as commit_ts,
+    lease_id,
+    server_id,
+    lessor_id,
+    lessee_id,
+    parent_lease_id,
+    listing_id,
+    payment_instrument_id,
+    level,
+    lease_type,
+    {{ range_bound('period', 1) }} as period_start,
+    {{ range_bound('period', 2) }} as period_end,
+    price_per_min,
+    take_rate,
+    status,
+    end_reason,
+    recall_notice_at,
+    created_at
+from {{ source('raw', 'lease') }}

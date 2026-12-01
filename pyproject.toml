@@ -1,0 +1,30 @@
+[project]
+name = "gpu-data"
+version = "0.1.0"
+description = "Re-leasing GPU capacity: a data architecture prototype on real cluster usage"
+readme = "README.md"
+authors = [
+    { name = "eisla" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "duckdb>=2.0.0",
+    "duckdb-cli>=2.0.0.post3",
+    "jupyter>=1.1.1",
+    "polars>=2.0.0",
+    "pyarrow>=26.0.1",
+]
+
+[project.scripts]
+gpu-data = "gpu_data:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "dbt-core>=1.12.7",
+    "dbt-redshift>=1.11.2",
+    "jupyterlab>=4.6.4",
+]

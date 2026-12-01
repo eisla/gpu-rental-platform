@@ -1,0 +1,204 @@
+# Two sources, both loaded by `dbt run-operation load_raw` from the prefix in their meta. raw: the change log
+# from DMS, in schema raw_cdc (RAW is a reserved word in Redshift) (s3://<lake>/raw/public/<table>/).
+# Column order is the Parquet file order: COPY ... FORMAT PARQUET matches by position, not name.
+# Every table starts with op (I/U/D) and commit_ts (source commit time, as text). Full-load rows have
+# op = 'I' and commit_ts = load time. Ranges (period, term, ...) arrive as Postgres range text, and
+# booleans as 'true'/'false'; staging parses both.
+version: 2
+
+sources:
+  - name: raw
+    schema: raw_cdc
+    config:
+      meta: {lake_prefix: raw/public/}   # load_raw copies s3://<lake>/raw/public/<table>/
+    tables:
+      - name: party
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: party_id, data_type: bigint}
+          - {name: party_type, data_type: varchar(16)}
+          - {name: name, data_type: varchar(256)}
+          - {name: created_at, data_type: timestamptz}
+
+      - name: payment_instrument
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: instrument_id, data_type: bigint}
+          - {name: party_id, data_type: bigint}
+          - {name: valid_from, data_type: timestamptz}
+          - {name: valid_to, data_type: timestamptz}
+
+      - name: supply_contract
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: contract_id, data_type: bigint}
+          - {name: supplier_id, data_type: bigint}
+          - {name: supplier_type, data_type: varchar(16)}
+          - {name: term, data_type: varchar(128)}
+          - {name: upfront_amount, data_type: "numeric(14,4)"}
+
+      - name: allowed_transition
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: from_state, data_type: varchar(32)}
+          - {name: to_state, data_type: varchar(32)}
+          - {name: reason_required, data_type: varchar(32)}
+
+      - name: server
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: contract_id, data_type: bigint}
+          - {name: cluster_id, data_type: varchar(64)}
+          - {name: gpu_spec, data_type: varchar(32)}
+          - {name: gpu_count, data_type: integer}
+          - {name: available_from, data_type: timestamptz}
+
+      - name: hardware_event
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: event_id, data_type: bigint}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: event_ts, data_type: timestamptz}
+          - {name: from_state, data_type: varchar(32)}
+          - {name: to_state, data_type: varchar(32)}
+          - {name: reason, data_type: varchar(32)}
+
+      - name: usage_hour
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: day, data_type: integer}
+          - {name: hour, data_type: integer}
+          - {name: day_hr, data_type: integer}
+          - {name: used_gpu_hours, data_type: "numeric(10,6)"}
+          - {name: capacity_gpu_hours, data_type: integer}
+          - {name: occupancy, data_type: "numeric(7,6)"}
+          - {name: label, data_type: varchar(8)}
+          - {name: over_cap, data_type: varchar(5)}
+
+      - name: listing
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: listing_id, data_type: bigint}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: holder_id, data_type: bigint}
+          - {name: holder_lease_id, data_type: bigint}
+          - {name: offer_period, data_type: varchar(128)}
+          - {name: lease_type, data_type: varchar(16)}
+          - {name: all_or_nothing, data_type: varchar(5)}
+          - {name: price_per_min, data_type: "numeric(10,6)"}
+          - {name: expires_at, data_type: timestamptz}
+          - {name: status, data_type: varchar(16)}
+          - {name: created_at, data_type: timestamptz}
+
+      - name: lease
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: lease_id, data_type: bigint}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: lessor_id, data_type: bigint}
+          - {name: lessee_id, data_type: bigint}
+          - {name: parent_lease_id, data_type: bigint}
+          - {name: listing_id, data_type: bigint}
+          - {name: payment_instrument_id, data_type: bigint}
+          - {name: level, data_type: smallint}
+          - {name: lease_type, data_type: varchar(16)}
+          - {name: period, data_type: varchar(128)}
+          - {name: price_per_min, data_type: "numeric(10,6)"}
+          - {name: take_rate, data_type: "numeric(5,4)"}
+          - {name: status, data_type: varchar(32)}
+          - {name: end_reason, data_type: varchar(32)}
+          - {name: recall_notice_at, data_type: timestamptz}
+          - {name: created_at, data_type: timestamptz}
+
+      - name: access_grant
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: grant_id, data_type: bigint}
+          - {name: lease_id, data_type: bigint}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: scrub_event_id, data_type: bigint}
+          - {name: granted_at, data_type: timestamptz}
+          - {name: revoked_at, data_type: timestamptz}
+
+      - name: settlement
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: settlement_id, data_type: bigint}
+          - {name: settlement_type, data_type: varchar(16)}
+          - {name: kind, data_type: varchar(16)}
+          - {name: lease_id, data_type: bigint}
+          - {name: customer_id, data_type: bigint}
+          - {name: contract_id, data_type: bigint}
+          - {name: settled_period, data_type: varchar(128)}
+          - {name: billable_minutes, data_type: integer}
+          - {name: created_at, data_type: timestamptz}
+
+      - name: ledger_entry
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: entry_id, data_type: bigint}
+          - {name: settlement_id, data_type: bigint}
+          - {name: party_id, data_type: bigint}
+          - {name: entry_type, data_type: varchar(16)}
+          - {name: amount, data_type: "numeric(14,4)"}
+          - {name: reverses_entry_id, data_type: bigint}
+          - {name: posted_at, data_type: timestamptz}
+
+      - name: invoice
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: invoice_id, data_type: bigint}
+          - {name: party_id, data_type: bigint}
+          - {name: payment_instrument_id, data_type: bigint}
+          - {name: billing_month, data_type: varchar(64)}
+          - {name: total, data_type: "numeric(14,4)"}
+          - {name: issued_at, data_type: timestamptz}
+
+      - name: invoice_line
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: invoice_id, data_type: bigint}
+          - {name: entry_id, data_type: bigint}
+
+      - name: inference_price
+        columns:
+          - {name: op, data_type: varchar(1)}
+          - {name: commit_ts, data_type: varchar(32)}
+          - {name: model, data_type: varchar(64)}
+          - {name: input_per_mtok, data_type: "numeric(10,4)"}
+          - {name: output_per_mtok, data_type: "numeric(10,4)"}
+
+  # The inference archive: one Parquet file per UTC day, written by gpu_data.archive after the
+  # export was verified and before archive_inference_day() dropped the partition. Not a change log:
+  # no op or commit_ts, each event once. Loaded by the same load_raw as the raw source.
+  - name: archive
+    schema: raw_archive
+    config:
+      meta: {lake_prefix: archive/}   # s3://<lake>/archive/inference_event/day=YYYY-MM-DD/part-0.parquet
+    tables:
+      - name: inference_event
+        columns:
+          - {name: event_id, data_type: bigint}
+          - {name: event_ts, data_type: timestamptz}
+          - {name: server_id, data_type: varchar(64)}
+          - {name: customer_id, data_type: bigint}
+          - {name: model, data_type: varchar(64)}
+          - {name: input_tokens, data_type: integer}
+          - {name: output_tokens, data_type: integer}
+          - {name: latency_ms, data_type: integer}

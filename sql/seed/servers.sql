@@ -1,0 +1,11 @@
+-- Server roles for the seed scripts (included with \ir). The 10 servers from sql/select_servers.sql.
+\set S1 '00f509cd67a95b901927d5b44114c267'
+\set S2 '01d2b8176e74c06f0290b21d07cf2450'
+\set S3 '03a8ae2510da6695ac776e8924c81053'
+\set S4 '046aba367f05ecb5a6f10e3098ad1b38'
+\set S5 '10aa91f9edb3ffdcff03dd2cbd0078b2'
+\set S6 '156f75f2b2552a7a1a50df1bda7f91ed'
+\set S7 '373437ca6b7b45027d5b4032a6ffcf36'
+\set S8 '86cfb89bda27c54a27d9d57137972f87'
+\set S9 'a3a56d5ea53526f3d789faa8c45796eb'
+\set S10 'cd534d490362697558ff53451ee450f7'

@@ -1,0 +1,69 @@
+# Facts (design.md, "Marts"). B1-B3, R1 and R3 are singular tests in tests/.
+version: 2
+
+models:
+  - name: fct_ledger_entry
+    columns:
+      - name: entry_id
+        data_tests: [unique, not_null]
+      - name: settlement_type
+        data_tests:
+          - accepted_values: {arguments: {values: [lease, inference, supply]}}
+
+  - name: fct_invoice
+    columns:
+      - name: entry_id
+        data_tests: [unique, not_null]   # an entry is billed on at most one invoice
+      - name: party_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_party'), field: party_id}}
+
+  - name: fct_amortized_cost
+    data_tests:
+      - unique: {column_name: "(server_id || '|' || date_day::varchar)"}
+    columns:
+      - name: amortized_cost
+        data_tests: [not_null]
+
+  - name: fct_server_hour
+    data_tests:
+      - unique: {column_name: "(server_id || '|' || hour_start::varchar)"}
+    columns:
+      - name: server_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_server'), field: server_id}}
+      - name: hour_start
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_hour'), field: hour_start}}
+
+  - name: fct_lease
+    columns:
+      - name: lease_id
+        data_tests: [unique, not_null]
+      - name: lessee_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_party'), field: party_id}}
+
+  - name: fct_listing
+    columns:
+      - name: listing_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [open, taken, withdrawn, expired]}}
+
+  - name: fct_inference_hour
+    data_tests:
+      - unique: {column_name: "(customer_id::varchar || '|' || server_id || '|' || model || '|' || hour_start::varchar)"}
+    columns:
+      - name: server_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_server'), field: server_id}}
+      - name: customer_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_party'), field: party_id}}
+      - name: hour_start
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_hour'), field: hour_start}}
+      - name: charge
+        data_tests: [not_null]

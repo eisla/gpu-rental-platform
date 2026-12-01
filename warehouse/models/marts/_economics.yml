@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: economics_server_month
+    data_tests:
+      - unique: {column_name: "(server_id || '|' || month_start::varchar)"}
+    columns:
+      - name: server_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_server'), field: server_id}}
+      - name: utilization
+        data_tests: [not_null]
