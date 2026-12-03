@@ -17,7 +17,6 @@ infra/*.tfvars
 infra/*.tfplan
 infra/crash.log
 
-
 # dbt
 warehouse/target/
 warehouse/logs/

@@ -8,7 +8,7 @@ When an owner can re-list capacity they lease, every server-minute has more than
 - **The lake remembers.** Every production change flows to S3 by CDC; closed days of inference events are archived there as Parquet and dropped from Postgres.
 - **The warehouse explains.** dbt on Redshift builds SCD2 history, a star of facts and dimensions, and an economics view, and checks that its numbers match production: 193 of 193 models and tests pass.
 
-**The deck:** [`docs/releasing-prototype/deck/releasing-deck.html`](docs/releasing-prototype/deck/releasing-deck.html). Download it and open it in a browser; arrow keys move between slides. Every slide links its evidence back into this repo.
+**The deck:** [`docs/releasing-prototype/deck/releasing-deck.html`](docs/releasing-prototype/deck/releasing-deck.html). Download it and open it in a browser; arrow keys move between slides. Or read the [PDF](docs/releasing-prototype/deck/releasing-deck.pdf), one slide a page. Every slide links its evidence back into this repo.
 
 ## What's real and what's synthetic
 

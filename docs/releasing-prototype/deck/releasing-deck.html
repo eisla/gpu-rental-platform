@@ -100,6 +100,15 @@
     background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 6px;
     padding: 4px 12px; font-size: var(--fs-cap); cursor: pointer;
   }
+  /* Print (and the PDF beside this file): every slide on its own 1280×720 page, unscaled, without the controls */
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { height: auto; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { position: static; }
+    footer, .hint { display: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }   /* a fade would print mid-way */
+    .slide { display: flex; position: relative; left: auto; top: auto; transform: none; border: 0; border-radius: 0; break-after: page; }
+  }
 </style>
 </head>
 <body>
